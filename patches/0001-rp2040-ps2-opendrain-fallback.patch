@@ -1,0 +1,78 @@
+diff --git a/platforms/chibios/drivers/ps2/ps2_io.c b/platforms/chibios/drivers/ps2/ps2_io.c
+index 9eb56d63..5ee9e732 100644
+--- a/platforms/chibios/drivers/ps2/ps2_io.c
++++ b/platforms/chibios/drivers/ps2/ps2_io.c
+@@ -5,6 +5,7 @@
+ #include "ch.h"
+ #include "hal.h"
+ #include "gpio.h"
++#include "wait.h"
+ 
+ /* Check port settings for clock and data line */
+ #if !(defined(PS2_CLOCK_PIN))
+@@ -21,18 +22,33 @@
+ void clock_init(void) {}
+ 
+ void clock_lo(void) {
++#ifdef PAL_MODE_OUTPUT_OPENDRAIN
+     palSetLineMode(PS2_CLOCK_PIN, PAL_MODE_OUTPUT_OPENDRAIN);
+     palWriteLine(PS2_CLOCK_PIN, PAL_LOW);
++#else
++    gpio_write_pin_low(PS2_CLOCK_PIN);
++    gpio_set_pin_output(PS2_CLOCK_PIN);
++#endif
+ }
+ 
+ void clock_hi(void) {
++#ifdef PAL_MODE_OUTPUT_OPENDRAIN
+     palSetLineMode(PS2_CLOCK_PIN, PAL_MODE_OUTPUT_OPENDRAIN);
+     palWriteLine(PS2_CLOCK_PIN, PAL_HIGH);
++#else
++    gpio_set_pin_input_high(PS2_CLOCK_PIN);
++#endif
+ }
+ 
+ bool clock_in(void) {
++#ifdef PAL_MODE_OUTPUT_OPENDRAIN
+     palSetLineMode(PS2_CLOCK_PIN, PAL_MODE_INPUT);
+     return palReadLine(PS2_CLOCK_PIN);
++#else
++    gpio_set_pin_input_high(PS2_CLOCK_PIN);
++    wait_us(1);
++    return gpio_read_pin(PS2_CLOCK_PIN);
++#endif
+ }
+ 
+ /*
+@@ -41,16 +57,31 @@ bool clock_in(void) {
+ void data_init(void) {}
+ 
+ void data_lo(void) {
++#ifdef PAL_MODE_OUTPUT_OPENDRAIN
+     palSetLineMode(PS2_DATA_PIN, PAL_MODE_OUTPUT_OPENDRAIN);
+     palWriteLine(PS2_DATA_PIN, PAL_LOW);
++#else
++    gpio_write_pin_low(PS2_DATA_PIN);
++    gpio_set_pin_output(PS2_DATA_PIN);
++#endif
+ }
+ 
+ void data_hi(void) {
++#ifdef PAL_MODE_OUTPUT_OPENDRAIN
+     palSetLineMode(PS2_DATA_PIN, PAL_MODE_OUTPUT_OPENDRAIN);
+     palWriteLine(PS2_DATA_PIN, PAL_HIGH);
++#else
++    gpio_set_pin_input_high(PS2_DATA_PIN);
++#endif
+ }
+ 
+ bool data_in(void) {
++#ifdef PAL_MODE_OUTPUT_OPENDRAIN
+     palSetLineMode(PS2_DATA_PIN, PAL_MODE_INPUT);
+     return palReadLine(PS2_DATA_PIN);
++#else
++    gpio_set_pin_input_high(PS2_DATA_PIN);
++    wait_us(1);
++    return gpio_read_pin(PS2_DATA_PIN);
++#endif
+ }
