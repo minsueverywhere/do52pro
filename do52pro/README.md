@@ -127,7 +127,8 @@ qmk compile -kb do52pro -km vial
 
 GPLv2-or-later, see [`LICENSE`](LICENSE).
 
-## 👤 Maintainer
+## 👤 Maintainer & Contributors
 
 - **Maintainer**: fifounet92-by-chatgpt
 - **Manufacturer**: YK
+- **Contributors**: ChatGPT (AI-assisted firmware/documentation work)

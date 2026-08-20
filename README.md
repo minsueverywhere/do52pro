@@ -54,6 +54,11 @@ The resulting UF2 lands at `vial-qmk/do52pro_vial.uf2`.
 - **VIA**: open [usevia.app](https://usevia.app), turn on the Design tab, and load `do52pro/keymaps/vial/vial.json` as the device definition (this is an unofficial/personal board, so it isn't in VIA's official catalog).
 - **Editing C source directly**: `do52pro/keymaps/vial/keymap.c`, then rebuild with the command above.
 
+## Contributors
+
+- **fifounet92-by-chatgpt** — original board bring-up
+- **ChatGPT** — AI-assisted firmware/documentation work
+
 ## License
 
 GPLv2-or-later, see [`LICENSE`](LICENSE). This firmware is built on top of
